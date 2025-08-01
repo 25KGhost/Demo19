@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVANTGARDE - Configuration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-gray: #333;
+            --light-gray: #f5f5f5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f9f9f9;
+            color: var(--dark-gray);
+            padding: 40px;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .color-picker {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .color-option {
+            flex: 1;
+        }
+        
+        .color-preview {
+            width: 100%;
+            height: 40px;
+            border-radius: 4px;
+            margin-top: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        .btn {
+            background-color: var(--gold);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #c19e2e;
+            transform: translateY(-2px);
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .preview-box {
+            background-color: var(--light-gray);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .optional {
+            color: #777;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AVANTGARDE Configuration</h1>
+        <p>Change only the fields you want to update. Leave others blank to keep their current values.</p>
+        
+        <form id="configForm">
+            <!-- Branding Section -->
+            <div class="section">
+                <h2>Branding</h2>
+                <div class="form-group">
+                    <label for="companyName">Company Name <span class="optional">(optional)</span></label>
+                    <input type="text" id="companyName" placeholder="Leave blank to keep current">
+                </div>
+                <div class="form-group">
+                    <label for="companyTagline">Tagline <span class="optional">(optional)</span></label>
+                    <input type="text" id="companyTagline" placeholder="Leave blank to keep current">
+                </div>
+                <div class="form-group">
+                    <label for="affiliationText">Affiliation Text <span class="optional">(optional)</span></label>
+                    <input type="text" id="affiliationText" placeholder="Leave blank to keep current">
+                </div>
+            </div>
+            
+            <!-- Color Theme Section -->
+            <div class="section">
+                <h2>Color Theme</h2>
+                <div class="two-column">
+                    <div class="form-group">
+                        <label for="primaryColor">Primary Color <span class="optional">(optional)</span></label>
+                        <input type="color" id="primaryColor">
+                        <div class="color-preview" style="background-color: #d4af37;"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="textColor">Text Color <span class="optional">(optional)</span></label>
+                        <input type="color" id="textColor">
+                        <div class="color-preview" style="background-color: #333333;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hero Section -->
+            <div class="section">
+                <h2>Hero Section</h2>
+                <div class="form-group">
+                    <label for="heroTitle">Hero Title <span class="optional">(optional)</span></label>
+                    <input type="text" id="heroTitle" placeholder="Leave blank to keep current">
+                </div>
+                <div class="form-group">
+                    <label for="heroButtonText">Hero Button Text <span class="optional">(optional)</span></label>
+                    <input type="text" id="heroButtonText" placeholder="Leave blank to keep current">
+                </div>
+            </div>
+            
+            <!-- Featured Properties -->
+            <div class="section">
+                <h2>Featured Properties</h2>
+                <div class="form-group">
+                    <label for="featuredTitle">Section Title <span class="optional">(optional)</span></label>
+                    <input type="text" id="featuredTitle" placeholder="Leave blank to keep current">
+                </div>
+                
+                <div class="preview-box">
+                    <h3>Property 1</h3>
+                    <div class="form-group">
+                        <label for="prop1Title">Property Title <span class="optional">(optional)</span></label>
+                        <input type="text" id="prop1Title" placeholder="Leave blank to keep current">
+                    </div>
+                    <div class="form-group">
+                        <label for="prop1Location">Location <span class="optional">(optional)</span></label>
+                        <input type="text" id="prop1Location" placeholder="Leave blank to keep current">
+                    </div>
+                    <div class="form-group">
+                        <label for="prop1Price">Price <span class="optional">(optional)</span></label>
+                        <input type="text" id="prop1Price" placeholder="Leave blank to keep current">
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn">Save Changes</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('configForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Create config object only with changed values
+            const config = {};
+            
+            // Helper function to add changed values
+            function addIfChanged(id, category, key) {
+                const element = document.getElementById(id);
+                if (element.value && element.value.trim() !== '') {
+                    if (!config[category]) config[category] = {};
+                    config[category][key] = element.value;
+                }
+            }
+            
+            // Branding
+            addIfChanged('companyName', 'branding', 'companyName');
+            addIfChanged('companyTagline', 'branding', 'tagline');
+            addIfChanged('affiliationText', 'branding', 'affiliation');
+            
+            // Colors
+            const primaryColor = document.getElementById('primaryColor');
+            if (primaryColor.value && primaryColor.value !== '#d4af37') {
+                if (!config.colors) config.colors = {};
+                config.colors.primary = primaryColor.value;
+            }
+            
+            const textColor = document.getElementById('textColor');
+            if (textColor.value && textColor.value !== '#333333') {
+                if (!config.colors) config.colors = {};
+                config.colors.text = textColor.value;
+            }
+            
+            // Hero
+            addIfChanged('heroTitle', 'hero', 'title');
+            addIfChanged('heroButtonText', 'hero', 'buttonText');
+            
+            // Featured
+            addIfChanged('featuredTitle', 'featured', 'title');
+            
+            // Property 1
+            const prop1Config = {};
+            let hasProp1Changes = false;
+            
+            if (document.getElementById('prop1Title').value) {
+                prop1Config.title = document.getElementById('prop1Title').value;
+                hasProp1Changes = true;
+            }
+            if (document.getElementById('prop1Location').value) {
+                prop1Config.location = document.getElementById('prop1Location').value;
+                hasProp1Changes = true;
+            }
+            if (document.getElementById('prop1Price').value) {
+                prop1Config.price = document.getElementById('prop1Price').value;
+                hasProp1Changes = true;
+            }
+            
+            if (hasProp1Changes) {
+                if (!config.featured) config.featured = {};
+                config.featured.properties = [prop1Config];
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('avantgardeConfig', JSON.stringify(config));
+            
+            alert('Changes saved! The updates will appear when you refresh the main page.');
+        });
+        
+        // Color picker preview
+        document.getElementById('primaryColor').addEventListener('input', function() {
+            document.querySelectorAll('.color-preview')[0].style.backgroundColor = this.value;
+        });
+        
+        document.getElementById('textColor').addEventListener('input', function() {
+            document.querySelectorAll('.color-preview')[1].style.backgroundColor = this.value;
+        });
+    </script>
+</body>
+</html>
